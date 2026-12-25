@@ -293,3 +293,16 @@ h1, h2, h3 { text-wrap: balance; }
 .linklist a:hover { background: var(--bg-alt); }
 .linklist .arrow { color: var(--accent-text); font-family: var(--ff-body); }
 @media (min-width: 860px) { .linklist { max-width: 560px; } .foot { grid-template-columns: 1fr 1fr; } }
+
+/* About: simple folds */
+.narrow{max-width:680px}
+.narrow h2{font-size:1.2rem;margin:22px 0 6px}
+.narrow h2:first-child{margin-top:0}
+.fold{background:var(--card,#fff);border:1px solid var(--line,#e6dccf);border-radius:12px;margin:10px 0;padding:0 16px}
+.fold summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";font-size:1.4rem;color:var(--gold,#C8902A)}
+.fold[open] summary::after{content:"\2212"}
+.fold[open]{padding-bottom:16px}
+.grid.c2{grid-template-columns:1fr}
+@media(min-width:700px){.grid.c2{grid-template-columns:1fr 1fr}}

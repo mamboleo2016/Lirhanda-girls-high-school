@@ -365,47 +365,24 @@ def build_about():
     admin = "".join(staff_card(r, False) for r in STAFF if r[2] == "admin") + staff_card(staff_by_name("Acheha"), False)
     principals = "".join('<tr%s><td>%s</td><td>%s</td></tr>' % (' class="hl"' if t.endswith("Present") else "", E(n), E(t))
                          for n, t in PRINCIPALS)
-    body = """<section class="section"><div class="wrap">
-  %(h1)s
-  <div class="grid c3">
-    <div class="card accent"><h3>Vision</h3><p>To be a leading institution that produces a quality girl who can fit in the dynamic society.</p></div>
-    <div class="card accent"><h3>Mission</h3><p>To mould an intellectual student who can fit in the dynamic society, be morally and emotionally balanced.</p></div>
-    <div class="card accent"><h3>Quality policy</h3><p>We are committed to improving service delivery to mould a quality girl intellectually and to realise the goals of the National Education Sector Plan and Vision 2030.</p></div>
-  </div>
-  <h3 class="sub">Core values</h3>
-  <p class="small" style="margin:0 0 14px">The LIRHANDA values.</p>
-  <div class="grid c4">%(values)s</div>
+    body = """<section class="section"><div class="wrap narrow">
+  <h2>Vision</h2>
+  <p>To be a leading institution that produces a quality girl who can fit in the dynamic society.</p>
+  <h2>Mission</h2>
+  <p>To mould an intellectual student who can fit in the dynamic society, be morally and emotionally balanced.</p>
+  <h2>Our sponsor</h2>
+  <p>Lirhanda Girls High School is sponsored by the Friends Church (Quakers), known for peace, integrity, equality and simplicity. These values shape our school culture, supported by the school chaplain and the Christian Union.</p>
 </div></section>
-<section class="section alt"><div class="wrap">
-  %(h2)s
-  <ol class="timeline">%(timeline)s</ol>
-</div></section>
-<section class="band"><div class="wrap">
-  <p class="eyebrow">Sponsor</p>
-  <h2>Rooted in Quaker values</h2>
-  <p>Lirhanda Girls High School is sponsored by the Friends Church (Quakers), a community known for its commitment to peace, integrity, equality and simplicity. These values shape our school culture and pastoral care, supported by the school chaplain and the Christian Union.</p>
-</div></section>
-<section class="section"><div class="wrap">
-  %(h3)s
-  <dl class="facts grid c3">%(facts)s</dl>
-</div></section>
-<section class="section alt"><div class="wrap">
-  %(h4)s
-  <ul class="people">%(admin)s</ul>
-  <a class="more" href="staff.html">See all staff &rarr;</a>
-</div></section>
-<section class="section"><div class="wrap">
-  %(h5)s
-  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Principal</th><th scope="col">Years</th></tr></thead><tbody>%(principals)s</tbody></table></div>
-</div></section>""" % dict(
-        h1=sec_head("Who we are", "Vision, mission and values"),
-        h2=sec_head("Our story", "A short history", "Over a century of education, faith and service."),
-        h3=sec_head("Facilities", "The school at a glance", "Our compound in Shinyalu is built for boarding, learning and sport."),
-        h4=sec_head("Administration", "School leadership"),
-        h5=sec_head("Heritage", "Board of honour", "Since 1969, thirteen principals have led Lirhanda Girls."),
-        values=values, timeline=timeline, facts=facts, admin=admin, principals=principals)
+<section class="section alt"><div class="wrap narrow">
+  <h2>More about the school</h2>
+  <details class="fold"><summary>Core values</summary><div class="grid c2" style="margin-top:12px">%(values)s</div></details>
+  <details class="fold"><summary>Our history</summary><ol class="timeline" style="margin-top:12px">%(timeline)s</ol></details>
+  <details class="fold"><summary>Facilities</summary><dl class="facts grid c2" style="margin-top:12px">%(facts)s</dl></details>
+  <details class="fold"><summary>School leadership</summary><ul class="people" style="margin-top:12px">%(admin)s</ul><a class="more" href="staff.html">See all staff &rarr;</a></details>
+  <details class="fold"><summary>Past principals</summary><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th scope="col">Principal</th><th scope="col">Years</th></tr></thead><tbody>%(principals)s</tbody></table></div></details>
+</div></section>""" % dict(values=values, timeline=timeline, facts=facts, admin=admin, principals=principals)
     return layout("about.html", "About", "History, vision, mission, values and facilities of Lirhanda Girls High School.",
-                  page_head("About Lirhanda Girls", "History, values and facilities of a Friends (Quakers) girls' boarding school.", "About"),
+                  page_head("About the school", "A Friends (Quakers) girls' boarding school in Shinyalu, Kakamega.", "About"),
                   body)
 
 
