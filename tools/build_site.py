@@ -406,37 +406,20 @@ def build_academics():
         prev = score
     cocur = "".join('<div class="card accent"><h3>%s</h3><p>%s</p><p class="small" style="margin-top:6px">Patron: %s</p></div>'
                     % (E(a), E(c), E(b)) for a, b, c in COCURRICULAR)
-    body = """<section class="section"><div class="wrap">
-  <div class="notice"><h3>Curriculum transition</h3><p>Lirhanda Girls currently runs two curricula. Form 3 and Form 4 follow the 8-4-4 KCSE programme, and the current Form 3 cohort will be among the last in Kenya to sit KCSE in 2027. Grade 10 learners follow the Competency Based Curriculum with 24 learning pathways. From 2028 the school will run on CBC alone.</p></div>
+    body = """<section class="section"><div class="wrap narrow">
+  <h2>Two curricula</h2>
+  <p>Form 3 and Form 4 follow the 8-4-4 KCSE programme; the current Form 3 cohort will be among the last to sit KCSE in 2027. Grade 10 learners follow the Competency Based Curriculum. From 2028 the school will run on CBC alone.</p>
 </div></section>
-<section class="section"><div class="wrap" style="padding-top:0">
-  %(h1)s
-  <div class="grid c3">%(depts)s</div>
-</div></section>
-<section class="section alt"><div class="wrap">
-  %(h2)s
-  <ul class="pills">%(kcse)s</ul>
-  <h3 class="sub">CBC learning areas, Grade 10</h3>
-  <p class="small" style="margin:0 0 14px">Grade 10 learners choose from 24 pathways under the Competency Based Curriculum. The full list is available from the school office.</p>
-  <ul class="pills cbc">%(cbc)s</ul>
-</div></section>
-<section class="section"><div class="wrap">
-  %(h3)s
-  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Mean score</th><th scope="col">Change</th></tr></thead><tbody>%(rows)s</tbody></table></div>
-  <p class="small" style="margin-top:12px">From the school's records board, 2007 to 2015. Later results will be added.</p>
-</div></section>
-<section class="section alt"><div class="wrap">
-  %(h4)s
-  <div class="grid c3">%(cocur)s</div>
-</div></section>""" % dict(
-        h1=sec_head("Departments", "Five academic departments", "Each department is led by a head of department."),
-        h2=sec_head("Subjects", "KCSE subjects offered (8-4-4)", "Sixteen examinable subjects for Form 3 and Form 4."),
-        h3=sec_head("Results", "KCSE mean score history"),
-        h4=sec_head("Beyond the classroom", "Co-curricular activities",
-                    "Clubs and societies that build talent, character and community spirit."),
-        depts=depts, kcse=kcse, cbc=cbc, rows="".join(rows), cocur=cocur)
+<section class="section alt"><div class="wrap narrow">
+  <h2>Explore</h2>
+  <details class="fold"><summary>Departments</summary><div class="grid c2" style="margin-top:12px">%(depts)s</div></details>
+  <details class="fold"><summary>KCSE subjects (Form 3 and 4)</summary><ul class="pills" style="margin-top:12px">%(kcse)s</ul></details>
+  <details class="fold"><summary>CBC learning areas (Grade 10)</summary><p class="small" style="margin-top:12px">Learners choose from 24 pathways. The full list is available from the school office.</p><ul class="pills cbc">%(cbc)s</ul></details>
+  <details class="fold"><summary>KCSE mean score history</summary><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Mean score</th><th scope="col">Change</th></tr></thead><tbody>%(rows)s</tbody></table></div><p class="small" style="margin-top:12px">From the school's records board, 2007 to 2015. Later results will be added.</p></details>
+  <details class="fold"><summary>Co-curricular activities</summary><div class="grid c2" style="margin-top:12px">%(cocur)s</div></details>
+</div></section>""" % dict(depts=depts, kcse=kcse, cbc=cbc, rows="".join(rows), cocur=cocur)
     return layout("academics.html", "Academics", "Departments, KCSE subjects, CBC learning areas and results at Lirhanda Girls High School.",
-                  page_head("Academics", "Two curricula, five departments and a long record of improvement.", "Academics"), body)
+                  page_head("Academics", "Departments, subjects, results and activities.", "Academics"), body)
 
 
 def build_staff():
