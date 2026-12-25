@@ -65,7 +65,7 @@ STAFF = [
      "Oversees boarding welfare and discipline."),
     ("Mr. Stephen Okumu", "Head of Department, Mathematics", "mathematics", ["Mathematics", "Business Studies"],
      "Leads the Mathematics department."),
-    ("Mr. Clyton Ambani", "Head of Department, Technicals and ICT", "technicals", ["French", "History"],
+    ("Mr. Clayton Ambani", "Head of Department, Technicals and ICT", "technicals", ["French", "History"],
      "Leads the Technicals and ICT department."),
     ("Mr. Austine Khayimba", "Teacher", "technicals", ["Computer Studies", "Mathematics"],
      "Manages the school's ICT systems and this website."),
@@ -160,7 +160,7 @@ DEPARTMENTS = [
     ("Humanities", "Mr. Mulindi", "humanities"),
     ("Sciences", "Mr. Martin Muchesia", "sciences"),
     ("Mathematics", "Mr. Stephen Okumu", "mathematics"),
-    ("Technicals and ICT", "Mr. Clyton Ambani", "technicals"),
+    ("Technicals and ICT", "Mr. Clayton Ambani", "technicals"),
 ]
 
 COCURRICULAR = [
@@ -177,7 +177,7 @@ VALUES = [("L", "Liberty", "Professionalism in all we do"), ("I", "Industriousne
           ("D", "Dignity", "Tranquillity and calm"), ("A", "Action", "Orderliness and spirituality")]
 
 FACILITIES = [
-    ("Land", "8.37 hectares", "About 25 acres in Shinyalu"),
+    ("Land", "8.37 hectares", "In Shinyalu, Kakamega County"),
     ("Classrooms", "15", "11 permanent, 4 semi-permanent"),
     ("Laboratories", "4", "3 science laboratories and a computer laboratory"),
     ("Library", "Seats 60", "Story, course, revision and supplementary books"),
@@ -408,12 +408,12 @@ def build_academics():
                     % (E(a), E(c), E(b)) for a, b, c in COCURRICULAR)
     body = """<section class="section"><div class="wrap narrow">
   <h2>Two curricula</h2>
-  <p>Form 3 and Form 4 follow the 8-4-4 KCSE programme; the current Form 3 cohort will be among the last to sit KCSE in 2027. Grade 10 learners follow the Competency Based Curriculum. From 2028 the school will run on CBC alone.</p>
+  <p>The Form 4 class of 2027 follows the 8-4-4 programme and will sit the last KCSE examination. All other learners follow the Competency Based Curriculum. From 2028 the school will run on CBC alone.</p>
 </div></section>
 <section class="section alt"><div class="wrap narrow">
   <h2>Explore</h2>
   <details class="fold"><summary>Departments</summary><div class="grid c2" style="margin-top:12px">%(depts)s</div></details>
-  <details class="fold"><summary>KCSE subjects (Form 3 and 4)</summary><ul class="pills" style="margin-top:12px">%(kcse)s</ul></details>
+  <details class="fold"><summary>KCSE subjects (8-4-4)</summary><ul class="pills" style="margin-top:12px">%(kcse)s</ul></details>
   <details class="fold"><summary>CBC learning areas (Grade 10)</summary><p class="small" style="margin-top:12px">Learners choose from 24 pathways. The full list is available from the school office.</p><ul class="pills cbc">%(cbc)s</ul></details>
   <details class="fold"><summary>KCSE mean score history</summary><div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Mean score</th><th scope="col">Change</th></tr></thead><tbody>%(rows)s</tbody></table></div><p class="small" style="margin-top:12px">From the school's records board, 2007 to 2015. Later results will be added.</p></details>
   <details class="fold"><summary>Co-curricular activities</summary><div class="grid c2" style="margin-top:12px">%(cocur)s</div></details>
