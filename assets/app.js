@@ -27,18 +27,29 @@
     var count = document.getElementById(group.getAttribute('data-count'));
     if (!list) return;
     var items = Array.prototype.slice.call(list.children);
+    var LIMIT = 8, expanded = false, current = 'all';
+    var more = document.createElement('button');
+    more.type = 'button'; more.className = 'btn btn-line showmore';
+    list.parentNode.appendChild(more);
     var apply = function (key) {
-      var shown = 0;
+      current = key;
+      var matches = 0, shown = 0;
       group.querySelectorAll('button[data-filter]').forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-filter') === key ? 'true' : 'false');
       });
       items.forEach(function (item) {
-        var show = key === 'all' || item.getAttribute('data-group') === key;
+        var match = key === 'all' || item.getAttribute('data-group') === key;
+        if (match) matches += 1;
+        var show = match && (expanded || matches <= LIMIT);
         item.hidden = !show;
         if (show) shown += 1;
       });
-      if (count) count.textContent = 'Showing ' + shown + ' of ' + items.length;
+      if (count) count.textContent = 'Showing ' + shown + ' of ' + matches;
+      more.hidden = matches <= LIMIT;
+      more.textContent = expanded ? 'Show fewer' : 'Show all ' + matches;
     };
+    more.addEventListener('click', function () { expanded = !expanded; apply(current); });
+    apply('all');
     group.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-filter]');
       if (b) apply(b.getAttribute('data-filter'));

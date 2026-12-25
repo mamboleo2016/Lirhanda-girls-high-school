@@ -306,3 +306,5 @@ h1, h2, h3 { text-wrap: balance; }
 .fold[open]{padding-bottom:16px}
 .grid.c2{grid-template-columns:1fr}
 @media(min-width:700px){.grid.c2{grid-template-columns:1fr 1fr}}
+
+.showmore{display:block;margin:20px auto 0;min-width:200px}
