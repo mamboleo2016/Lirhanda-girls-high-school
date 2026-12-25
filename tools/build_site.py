@@ -304,24 +304,17 @@ def layout(fname, title, desc, hero, body, head_extra=""):
     <div class="foot">
       <div>
         <h2>%(site)s</h2>
-        <p>A Friends (Quakers) sponsored girls' boarding school in Shinyalu, Kakamega County, Kenya.</p>
         <p class="motto">Nothing But The Best</p>
       </div>
-      <div><h2>Pages</h2><ul>%(foot_links)s</ul></div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="%(maps)s" target="_blank" rel="noopener">Shinyalu, Kakamega County</a></li>
-          <li><span>P.O. Box 87-50100, Kakamega</span></li>
-          <li>%(p1)s</li>
-          <li>%(p2)s</li>
-          <li><a href="mailto:%(email)s">%(email)s</a></li>
-        </ul>
-      </div>
+      <ul>
+        <li>P.O. Box 87-50100, Kakamega</li>
+        <li>%(p1)s &middot; %(p2)s</li>
+        <li><a href="mailto:%(email)s">%(email)s</a></li>
+      </ul>
     </div>
     <div class="foot-bottom">
       <span>&copy; <span id="year">2026</span> %(site)s. KNEC code 37616002.</span>
-      <span>Friends (Quakers) sponsored</span>
+      <span>Shinyalu, Kakamega County</span>
     </div>
   </div>
 </footer>
@@ -342,72 +335,22 @@ def page_head(title, lead, crumb, note=""):
 # ---------------------------------------------------------------- pages
 def build_index():
     hero = """<section class="hero"><div class="wrap">
-  <p class="eyebrow">Shinyalu, Kakamega County &middot; Founded 1913</p>
-  <h1>Nurturing <em>excellence</em> in every girl</h1>
-  <p>A Friends (Quakers) sponsored girls' boarding school with more than a century of history. Our motto is Nothing But The Best.</p>
-  <div class="actions"><a class="btn btn-gold" href="about.html">Explore the school</a><a class="btn btn-ghost" href="contact.html">Contact us</a></div>
-</div></section>
-<div class="stats"><div class="wrap">
-  <div class="stat"><b>259</b><span>Students</span></div>
-  <div class="stat"><b>7</b><span>Streams</span></div>
-  <div class="stat"><b>20</b><span>Teachers</span></div>
-  <div class="stat"><b>1913</b><span>Year founded</span></div>
-</div></div>"""
+  <p class="eyebrow">Shinyalu, Kakamega County</p>
+  <h1>Lirhanda Girls High School</h1>
+  <p class="motto-line">Nothing But The Best</p>
+  <p>A Friends (Quakers) sponsored girls' boarding school, founded in 1913. Today we have 259 students and 20 teachers.</p>
+  <div class="actions"><a class="btn btn-gold" href="tel:%s">Call the school</a></div>
+</div></section>""" % PHONES[0][1]
 
-    tiles = [("about.html", "About the school", "History, values and facilities"),
-             ("academics.html", "Academics", "Departments, subjects and KCSE results"),
-             ("staff.html", "Our staff", "Teachers and the subjects they teach"),
-             ("students.html", "Student leaders", "The 2026/2027 Students' Council"),
-             ("contact.html", "Contact", "Phone, email and directions")]
-    tiles_html = "".join('<a class="tile" href="%s"><span><strong>%s</strong><span class="d">%s</span></span>'
-                         '<span class="arrow" aria-hidden="true">&rarr;</span></a>' % t for t in tiles)
+    links = [("about.html", "About the school"), ("academics.html", "Academics"), ("staff.html", "Our staff"),
+             ("students.html", "Student leaders"), ("contact.html", "Contact us")]
+    items = "".join('<li><a href="%s"><span>%s</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>'
+                    % (h, E(t)) for h, t in links)
+    body = '<section class="section"><div class="wrap"><ul class="linklist">%s</ul></div></section>' % items
 
-    leaders = [staff_card(staff_by_name("Ndengu"), False), staff_card(staff_by_name("Imbenzi"), False),
-               staff_card(staff_by_name("Acheha"), False),
-               person("Mitchell Khasandi", "Head Student", ["Form 3R"], "Leads the 2026/2027 Students' Council.")]
-
-    news = "".join('<article class="card"><p class="meta">%s</p><h3>%s</h3><p>%s</p><p class="small">%s</p></article>'
-                   % (E(a), E(b), E(c), E(d)) for a, b, c, d in NEWS)
-
-    body = """<section class="section"><div class="wrap">
-  %(h1)s
-  <div class="grid c3">%(tiles)s</div>
-</div></section>
-<section class="section alt"><div class="wrap">
-  %(h2)s
-  <div class="grid c3">
-    <div class="card"><h3>Two curricula</h3><p>Form 3 and Form 4 follow the 8-4-4 KCSE programme while Grade 10 follows the Competency Based Curriculum.</p></div>
-    <div class="card"><h3>Boarding school</h3><p>Eight dormitories with a capacity of 500, a sick bay, sports grounds and a school farm.</p></div>
-    <div class="card"><h3>Labs and ICT</h3><p>Three science laboratories and a computer laboratory for practical learning.</p></div>
-  </div>
-  <a class="more" href="about.html">Read our history &rarr;</a>
-</div></section>
-<section class="section"><div class="wrap">
-  %(h3)s
-  <ul class="people">%(leaders)s</ul>
-  <a class="more" href="staff.html">Meet all staff &rarr;</a>
-</div></section>
-<section class="section alt" id="news"><div class="wrap">
-  %(h4)s
-  <div class="grid c2">%(news)s</div>
-</div></section>
-<section class="band"><div class="wrap">
-  <p class="eyebrow">Get in touch</p>
-  <h2>Questions about the school?</h2>
-  <p>Call the school office or send us a message. We welcome enquiries from parents, guardians and partners.</p>
-  <div class="actions" style="margin-top:20px"><a class="btn btn-gold" href="tel:%(tel)s">Call %(phone)s</a><a class="btn btn-ghost" href="contact.html">All contact details</a></div>
-</div></section>""" % dict(
-        h1=sec_head("Explore", "Find your way around"), tiles=tiles_html,
-        h2=sec_head("Our school", "More than a century of learning",
-                    "Lirhanda began in 1913 as the first Friends (Quaker) primary boarding school in Kenya. The girls' "
-                    "secondary school opened in 1969 and today serves 259 learners across Form 3, Form 4 and Grade 10."),
-        h3=sec_head("Leadership", "People who lead the school"), leaders="".join(leaders),
-        h4=sec_head("News", "Latest from Lirhanda Girls"), news=news, tel=PHONES[0][1], phone=PHONES[0][0])
-
-    meta = ('\n<meta name="claude:search" content="Home page of a multi-page school website for a girls\' boarding '
-            'high school. It shows key school figures, tiles linking to the About, Academics, Staff, Student leaders '
-            'and Contact pages, the main school leaders, short news items and tap-to-call contact buttons. Brown and '
-            'cream design with a sticky menu, written to read well on phones. Also called a school profile site.">')
+    meta = ('\n<meta name="claude:search" content="Home page of a simple school website for a girls\' boarding high '
+            'school. It shows the school name, motto and a call button, then a short list of large links to the '
+            'About, Academics, Staff, Student leaders and Contact pages. Brown and cream design built for phones.">')
     return layout("index.html", "Home", "Lirhanda Girls High School in Shinyalu, Kakamega County: a Friends (Quakers) "
                   "sponsored girls' boarding school founded in 1913.", hero, body, meta)
 
