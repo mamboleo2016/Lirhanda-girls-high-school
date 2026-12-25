@@ -447,9 +447,9 @@ def build_contact():
     actions = ("".join('<a class="btn btn-gold" href="tel:%s">Call %s</a>' % (p[1], p[0]) for p in PHONES) +
                '<a class="btn btn-line" href="mailto:%s">Email the school</a>' % EMAIL +
                '<a class="btn btn-line" href="%s" target="_blank" rel="noopener">Get directions</a>' % MAPS)
-    body = """<section class="section"><div class="wrap">
+    body = """<section class="section"><div class="wrap narrow">
   <div class="contact-actions">%(actions)s</div>
-  <div class="contact-grid">
+  <div class="contact-grid one">
     <div class="card">
       <div class="row"><span class="lbl">Location</span><span class="v">Shinyalu, Kakamega County, Kenya</span></div>
       <div class="row"><span class="lbl">Postal address</span><span class="v">P.O. Box 87-50100, Kakamega</span></div>
@@ -470,7 +470,7 @@ def build_contact():
   </div>
 </div></section>""" % dict(actions=actions, p1=phone_link(PHONES[0]), p2=phone_link(PHONES[1]), email=EMAIL, alt=EMAIL_ALT)
     return layout("contact.html", "Contact", "Phone, email and directions for Lirhanda Girls High School in Shinyalu, Kakamega County.",
-                  page_head("Contact us", "We welcome enquiries from parents, guardians and partners.", "Contact"), body)
+                  page_head("Contact us", "Call, email or send us a message.", "Contact"), body)
 
 
 if __name__ == "__main__":
